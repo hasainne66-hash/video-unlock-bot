@@ -97,13 +97,14 @@ async function showVideos(chatId, categoryId) {
 
 let offset = 0;
 
-async function startBot() {
-  if (!TOKEN || !SUPABASE_URL || !SUPABASE_KEY) {
-    console.log("Environment variables missing");
-    return;
-  }
-
-  await telegram("deleteWebhook", { drop_pending_updates: false });
+if (!TOKEN || !SUPABASE_URL || !SUPABASE_KEY) {
+  console.log("Missing variables:", {
+    BOT_TOKEN: !!TOKEN,
+    SUPABASE_URL: !!SUPABASE_URL,
+    SUPABASE_KEY: !!SUPABASE_KEY
+  });
+  return;
+}await telegram("deleteWebhook", { drop_pending_updates: false });
 
   while (true) {
     try {
